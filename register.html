@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Food Waste App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Create Your Account</h2>
+        <form action="#" method="POST"> <!-- Action would point to a server endpoint -->
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+            <!-- For demo purposes, this link will navigate to dashboard.html -->
+            <a href="dashboard.html" class="form-submit-link">Create Account</a>
+        </form>
+        <div class="form-links">
+            <p>Already have an account? <a href="login.html">Login here</a></p>
+            <p style="margin-top: 20px;"><a href="index.html">&laquo; Back to Homepage</a></p>
+        </div>
+    </div>
+</body>
+</html>
+

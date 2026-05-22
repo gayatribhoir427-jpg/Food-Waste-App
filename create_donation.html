@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Food Waste App</title>
+    <link rel="stylesheet" href="style.css"> <!-- Use the same style.css -->
+    <style>
+        /* Additional styles specific to dashboard page */
+        body {
+            background-color: #f4f4f4;
+            margin: 0;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .dashboard-header {
+            background-color: #388e3c;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-header h2 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        .dashboard-header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border: 1px solid white;
+            border-radius: 4px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .dashboard-header a:hover {
+            background-color: white;
+            color: #388e3c;
+        }
+        .dashboard-header div > a {
+             border: 1px solid white;
+        }
+
+        .dashboard-content {
+            padding: 20px;
+        }
+
+        .success-message-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid #4CAF50;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .success-message-box p {
+            margin: 0;
+            color: #388e3c;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+        .success-message-box p a {
+            color: #388e3c;
+            text-decoration: underline;
+        }
+
+        .dashboard-content h3 {
+            color: #4CAF50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .success-message-box + h3 {
+             margin-top: 20px;
+        }
+
+        .info-box {
+            background-color: #ffffff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .info-box h4 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .info-box p {
+            margin-top: 0;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .info-box ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top:0;
+        }
+        .info-box ul li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .info-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        .action-button {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-weight: bold;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+        .action-button:hover {
+            background-color: #45a049;
+            color: white !important;
+        }
+
+        .food-list-with-images li {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .food-list-with-images img {
+            width: 60px;
+            height: 60px;
+            border-radius: 4px;
+            margin-right: 15px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+        }
+
+        .food-list-with-images li div {
+            flex-grow: 1;
+        }
+
+        .food-list-with-images .details-link {
+            font-size: 0.9em;
+            color: #3498db;
+            text-decoration: none;
+            display: block;
+            margin-top: 5px;
+        }
+        .food-list-with-images .details-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-header">
+        <h2>Welcome, User!</h2>
+        <div>
+            <a href="my_donations.html" style="margin-right: 15px;">My Donations</a>
+            <a href="my_requests.html" style="margin-right: 15px;">My Requests</a>
+            <a href="user_profile.html" style="margin-right: 15px;">My Profile</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <!-- Example Success Message (uncomment to see)
+        <div class="success-message-box">
+            <p>
+                Thank you! Your food item has been successfully listed.
+                You can <a href="my_donations.html">view and manage your listings in "My Donations"</a>.
+            </p>
+        </div>
+        -->
+
+        <h3>Your Activity Feed</h3>
+        <div class="info-box">
+            <h4>Recent Donations You've Offered:</h4>
+            <ul>
+                <li>
+                    <strong>Bread & Pastries</strong> (Donated: Oct 28) - <span style="color: #e67e22;">Pending Pickup by Community Shelter</span>
+                </li>
+                <li>
+                    <strong>Canned Goods Selection</strong> (Donated: Oct 25) - <span style="color: green;">Collected by Local Food Bank</span>
+                </li>
+                <li>
+                    <strong>Fresh Vegetables</strong> (Donated: Oct 22) - <span style="color: green;">Collected by John D.</span>
+                </li>
+            </ul>
+            <a href="create_donation.html" class="action-button" style="margin-top: 15px;">List a New Food Donation</a>
+        </div>
+
+        <div class="info-box">
+            <h4>Available Food Near You (Examples):</h4>
+            <ul class="food-list-with-images">
+                <li>
+                    <img src="images/soup.jpg" alt="Homemade Soup">
+                    <div>
+                        <strong>Homemade Soup (3L)</strong> - From: Jane S. (1.2 km away)
+                        <a href="item_details.html" class="details-link">View Details / Request</a>
+                    </div>
+                </li>
+                <li>
+                    <img src="img2.JPG" alt="Apples and Oranges">
+                    <div>
+                        <strong>Apples & Oranges (1 bag)</strong> - From: Corner Grocer (2.5 km away)
+                        <a href="item_details.html" class="details-link">View Details / Request</a>
+                    </div>
+                </li>
+            </ul>
+            <!-- THIS LINK IS UPDATED -->
+            <a href="browse_food.html" class="action-button" style="margin-top: 15px; background-color: #5c6bc0;">Browse All Available Food</a>
+        </div>
+
+        <h3>Quick Stats</h3>
+        <div class="info-box" style="display: flex; justify-content: space-around; text-align:center;">
+            <div>
+                <h4 style="margin-bottom: 5px; color:#4CAF50; font-size:1.5em;">12</h4>
+                <p style="margin-top:0; font-size:0.9em; color:#555;">Donations Made</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 5px; color:#4CAF50; font-size:1.5em;">5</h4>
+                <p style="margin-top:0; font-size:0.9em; color:#555;">Items Received</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 5px; color:#4CAF50; font-size:1.5em;">120</h4>
+                <p style="margin-top:0; font-size:0.9em; color:#555;">Impact Points</p>
+            </div>
+        </div>
+
+        <h3>Notifications</h3>
+        <div class="info-box">
+            <p style="border-bottom: 1px dashed #eee; padding-bottom: 10px; margin-bottom: 10px;">
+                <strong>New Message:</strong> Community Shelter confirmed pickup time for "Bread & Pastries".
+                <br><em style="font-size: 0.85em; color: #777;">Yesterday at 5:30 PM</em>
+            </p>
+            <p style="padding-bottom: 10px; margin-bottom: 0;">
+                <strong>Reminder:</strong> Your listing for "Fresh Vegetables" was marked collected. Did this happen?
+                <br><em style="font-size: 0.85em; color: #777;">2 days ago</em>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+
+

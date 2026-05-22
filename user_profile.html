@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Food Waste App</title>
+    <link rel="stylesheet" href="style.css"> <!-- Use the same style.css -->
+    <style>
+        .profile-container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .profile-avatar-placeholder {
+            width: 100px;
+            height: 100px;
+            background-color: #4CAF50; /* Theme color */
+            color: white;
+            border-radius: 50%; /* Circular avatar */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em; /* Large initials */
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        .profile-info h2 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .profile-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .profile-section {
+            background-color: #ffffff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .profile-section h3 {
+            color: #4CAF50;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* .form-group and input styles are inherited from style.css */
+        /* Additional styling for readonly inputs if needed */
+        .form-group input[readonly] {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+            color: #777; /* Lighter text for readonly fields */
+        }
+
+        .action-button { /* Re-using from dashboard/style.css, defined for clarity */
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+        .action-button:hover {
+            background-color: #45a049;
+        }
+        .action-button.secondary {
+             background-color: #007bff; /* Blue for a different action */
+        }
+        .action-button.secondary:hover {
+            background-color: #0056b3;
+        }
+
+
+        /* Back link styling */
+        .back-link-container { /* Re-used from style.css */
+            text-align: center;
+            margin-top: 30px;
+        }
+        .back-link-container a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link-container a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar-placeholder">U</div> <!-- Placeholder Initial, e.g., for "User" -->
+            <div class="profile-info">
+                <h2>User Name</h2> <!-- Placeholder -->
+                <p>user.email@example.com</p> <!-- Placeholder -->
+                <p>Member Since: January 2023</p> <!-- Placeholder -->
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h3>Account Information</h3>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" value="User Name" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" value="user.email@example.com" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number (Optional)</label>
+                    <input type="text" id="phone" name="phone" value="123-456-7890" placeholder="Add or update phone number">
+                </div>
+                <!-- For demo, save button just refreshes or goes to dashboard -->
+                <a href="dashboard.html" class="action-button">Save Profile Changes</a>
+            </form>
+        </div>
+
+        <div class="profile-section">
+            <h3>Change Password</h3>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" name="currentPassword">
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" name="newPassword">
+                </div>
+                <div class="form-group">
+                    <label for="confirmNewPassword">Confirm New Password</label>
+                    <input type="password" id="confirmNewPassword" name="confirmNewPassword">
+                </div>
+                <a href="#" class="action-button secondary">Update Password</a>
+            </form>
+        </div>
+
+        <div class="profile-section">
+            <h3>Notification Preferences</h3>
+            <form action="#" method="POST">
+                <div class="form-group" style="display: flex; align-items: center;">
+                    <input type="checkbox" id="emailNotifications" name="emailNotifications" checked style="width: auto; margin-right: 10px;">
+                    <label for="emailNotifications" style="font-weight:normal; display:inline; margin-bottom:0;">Receive email notifications for new messages</label>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center;">
+                    <input type="checkbox" id="itemUpdates" name="itemUpdates" checked style="width: auto; margin-right: 10px;">
+                    <label for="itemUpdates" style="font-weight:normal; display:inline; margin-bottom:0;">Get updates on items you've listed or requested</label>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center;">
+                    <input type="checkbox" id="newsletter" name="newsletter" style="width: auto; margin-right: 10px;">
+                    <label for="newsletter" style="font-weight:normal; display:inline; margin-bottom:0;">Subscribe to community newsletter</label>
+                </div>
+                <a href="#" class="action-button">Save Notification Settings</a>
+            </form>
+        </div>
+    </div>
+
+    <div class="back-link-container">
+        <a href="dashboard.html">&laquo; Back to Dashboard</a>
+    </div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,300 @@
+/* General Body Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Hero Section (for index.html) */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1200x500.png?text=Food+Sharing'); /* Placeholder background image */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-section h1 {
+    font-size: 2.8em;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.hero-section p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.hero-buttons .cta-button {
+    background-color: #4CAF50; /* Green */
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    margin: 0 10px;
+    transition: background-color 0.3s ease;
+    border: none; /* remove default border for <a> styled as button */
+}
+
+.hero-buttons .cta-button:hover {
+    background-color: #45a049; /* Darker green */
+}
+
+.hero-buttons .cta-button.secondary {
+    background-color: #5c6bc0; /* Indigo */
+}
+.hero-buttons .cta-button.secondary:hover {
+    background-color: #3949ab; /* Darker Indigo */
+}
+
+
+/* Features Section (for index.html) */
+.features-section {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.features-section h2 {
+    color: #4CAF50;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px; /* Space between feature items */
+}
+
+.feature-item {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: calc(33.333% - 40px); /* Adjust for 3 items per row, considering gap */
+    min-width: 280px; /* Minimum width for smaller screens before wrapping */
+    box-sizing: border-box;
+}
+.feature-item img {
+    max-width: 80px; /* Reduced image size */
+    margin-bottom: 15px;
+}
+.feature-item h3 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+/* Testimonials Section (for index.html) */
+.testimonials-section {
+    padding: 40px 20px;
+    background-color: #e8f5e9; /* Light green background */
+    text-align: center;
+}
+.testimonials-section h2 {
+    color: #388e3c; /* Darker Green */
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+.testimonial {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 0 auto 20px auto; /* Centered with bottom margin */
+}
+.testimonial p {
+    font-style: italic;
+    margin-bottom: 10px;
+}
+.testimonial span {
+    font-weight: bold;
+    color: #555;
+}
+
+/* Footer (for index.html and potentially others) */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: #f4f4f4;
+}
+footer p {
+    margin: 5px 0;
+}
+footer a {
+    color: #4CAF50;
+    text-decoration: none;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Form Container (for login.html, register.html, create_donation.html) */
+.form-container {
+    max-width: 450px; /* Default width for login/register */
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.form-container h2 {
+    text-align: center;
+    color: #4CAF50; /* Green */
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for padding and width */
+    font-size: 1em;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-group input[type="file"] {
+    padding: 5px;
+}
+
+.form-submit-button { /* For actual <button type="submit"> */
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.form-submit-button:hover {
+    background-color: #45a049;
+}
+
+.form-submit-link { /* For <a> tags styled as buttons */
+    display: block; /* Make it take full width */
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white !important; /* Ensure white text, important if global <a> is different */
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    box-sizing: border-box; /* Ensure padding doesn't break layout */
+    transition: background-color 0.3s ease;
+}
+.form-submit-link:hover {
+    background-color: #45a049;
+    color: white !important;
+}
+
+
+.form-links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-links a {
+    color: #4CAF50;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.form-links a:hover {
+    text-decoration: underline;
+}
+
+/* Error Message Styling (Basic) */
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+    text-align: left; /* Align to the left of the input field */
+}
+
+/* Back link container (for some forms) */
+.back-link-container {
+    text-align: center;
+    margin-top: 30px;
+}
+.back-link-container a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 15px;
+    border: 1px solid #4CAF50;
+    border-radius: 4px;
+}
+.back-link-container a:hover {
+    background-color: #e8f5e9; /* Light green background on hover */
+    text-decoration: none; /* remove underline for button-like link */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2.2em;
+    }
+    .hero-section p {
+        font-size: 1em;
+    }
+    .features-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .feature-item {
+        width: 80%; /* Wider items in a single column */
+        max-width: 400px; /* Max width for single items */
+        margin-bottom: 20px;
+    }
+    .form-container {
+        margin: 30px 15px; /* Add horizontal margin on smaller screens */
+        padding: 20px;
+    }
+}
+
+

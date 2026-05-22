@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Available Food - Food Waste App</title>
+    <link rel="stylesheet" href="style.css"> <!-- Your main stylesheet -->
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto; /* Removed top/bottom margin to let header control it */
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .page-header {
+            background-color: #4CAF50; /* Theme color */
+            color: white;
+            padding: 20px; /* Increased padding */
+            text-align: center;
+            margin-bottom: 20px; /* Space between header and container */
+        }
+        .page-header h1 {
+            margin: 0 0 10px 0; /* Added margin bottom */
+            font-size: 2em;
+        }
+        .page-header a.back-link {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: white;
+            color: #4CAF50;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9em;
+            border: 1px solid #4CAF50; /* Added border */
+        }
+        .page-header a.back-link:hover {
+            background-color: #f0f0f0;
+        }
+
+        .food-item-list {
+            list-style: none;
+            padding: 0;
+        }
+        .food-item-list li {
+            border-bottom: 1px solid #eee;
+            padding: 15px 5px; /* Adjusted padding */
+            display: flex;
+            align-items: center;
+        }
+        .food-item-list li:last-child {
+            border-bottom: none;
+        }
+        .food-item-list img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 20px;
+            border: 1px solid #ddd;
+        }
+        .food-item-list .item-info {
+            flex-grow: 1; /* Ensure text takes available space */
+        }
+        .food-item-list .item-info h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 1.1em;
+        }
+        .food-item-list .item-info p {
+            margin: 0 0 8px 0;
+            font-size: 0.9em;
+            color: #555;
+        }
+        .food-item-list .item-info .details-link {
+            font-size: 0.9em;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .food-item-list .item-info .details-link:hover {
+            text-decoration: underline;
+        }
+
+        .filters {
+            background-color: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #e0e0e0;
+        }
+        .filters input[type="text"], .filters select {
+            padding: 10px; /* Increased padding */
+            margin-right: 10px;
+            margin-bottom: 10px; /* For stacking on small screens */
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Include padding in width */
+        }
+        .filters button {
+            padding: 10px 18px; /* Adjusted padding */
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .filters button:hover {
+            background-color: #4cae4c;
+        }
+
+        /* Responsive adjustments for filters */
+        @media (max-width: 600px) {
+            .filters input[type="text"], .filters select, .filters button {
+                width: 100%;
+                margin-right: 0; /* Remove right margin */
+                margin-bottom: 10px; /* Add bottom margin for spacing */
+            }
+            .filters button {
+                margin-bottom: 0; /* No bottom margin for the last element */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-header">
+        <h1>Browse All Available Food</h1>
+        <a href="dashboard.html" class="back-link">&laquo; Back to Dashboard</a>
+    </div>
+
+    <div class="container">
+        <div class="filters">
+            <input type="text" placeholder="Search by keyword (e.g., bread)...">
+            <select>
+                <option value="">All Categories</option>
+                <option value="bakery">Bakery</option>
+                <option value="produce">Produce</option>
+                <option value="dairy">Dairy</option>
+                <option value="canned">Canned Goods</option>
+                <option value="meals">Prepared Meals</option>
+            </select>
+            <button type="button">Search</button>
+        </div>
+
+        <ul class="food-item-list">
+            <li>
+                <img src="images/soup.jpg" alt="Homemade Soup">
+                <div class="item-info">
+                    <h3>Homemade Soup (3L)</h3>
+                    <p>From: Jane S. (1.2 km away) - Posted 2 hours ago</p>
+                    <a href="item_details.html" class="details-link">View Details / Request</a>
+                </div>
+            </li>
+            <li>
+                <img src="images/apples.jpg" alt="Apples and Oranges">
+                <div class="item-info">
+                    <h3>Apples & Oranges (1 bag)</h3>
+                    <p>From: Corner Grocer (2.5 km away) - Posted 5 hours ago</p>
+                    <a href="item_details.html" class="details-link">View Details / Request</a>
+                </div>
+            </li>
+            <li>
+                <img src="https://via.placeholder.com/80x80.png?text=Bread" alt="Fresh Bread">
+                <div class="item-info">
+                    <h3>Artisan Bread Loaf</h3>
+                    <p>From: Local Bakery (3.1 km away) - Posted 1 day ago</p>
+                    <a href="item_details.html" class="details-link">View Details / Request</a>
+                </div>
+            </li>
+            <li>
+                <img src="https://via.placeholder.com/80x80.png?text=Milk" alt="Carton of Milk">
+                <div class="item-info">
+                    <h3>Carton of Milk (Expires Soon)</h3>
+                    <p>From: Anonymous User (0.5 km away) - Posted 30 mins ago</p>
+                    <a href="item_details.html" class="details-link">View Details / Request</a>
+                </div>
+            </li>
+            <li>
+                <img src="https://via.placeholder.com/80x80.png?text=Pasta" alt="Pasta Dish">
+                <div class="item-info">
+                    <h3>Leftover Pasta Dish (2 servings)</h3>
+                    <p>From: Mike P. (Nearby) - Posted 1 hour ago</p>
+                    <a href="item_details.html" class="details-link">View Details / Request</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+</body>
+</html>
+
+

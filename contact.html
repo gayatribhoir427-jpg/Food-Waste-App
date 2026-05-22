@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Food Waste App</title>
+    <link rel="stylesheet" href="style.css"> <!-- Main Stylesheet -->
+    <style>
+        body {
+            background-color: #f7f9f7; /* Consistent very light green background */
+        }
+        .page-header-alt { /* Alternative header for pages like Contact, About */
+            background-color: #4CAF50; /* Main theme green */
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-header-alt h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .contact-details, .contact-form-section {
+            margin-bottom: 30px;
+        }
+
+        .contact-details h2, .contact-form-section h2 {
+            color: #388E3C; /* Darker Theme Green */
+            margin-bottom: 20px;
+            border-bottom: 2px solid #C8E6C9; /* Light Green underline */
+            padding-bottom: 10px;
+        }
+
+        .contact-info p {
+            font-size: 1.05em;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        .contact-info p strong {
+            color: #333;
+        }
+        .contact-info a {
+            color: #4CAF50; /* Main theme green for links */
+            text-decoration: none;
+        }
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Form styles (can inherit from style.css or be specific here) */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+            background-color: #fcfcfc;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="email"]:focus,
+        .form-group textarea:focus {
+            border-color: #4CAF50; /* Highlight focus with theme color */
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-button { /* Re-using .button class from style.css */
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .submit-button:hover {
+            background-color: #45a049;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #777;
+            font-style: italic;
+            margin-top: 20px;
+            border: 1px solid #ccc;
+        }
+
+        .social-media-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .social-media-links a {
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.5em; /* Placeholder for icons */
+            color: #4CAF50;
+        }
+        .social-media-links a:hover {
+            color: #388E3C;
+        }
+
+        /* Basic Footer (can be copied from index.html or be simpler) */
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+        }
+        .footer p { margin: 0; font-size: 0.9em;}
+        .footer a { color: #a5d6a7; text-decoration: none; }
+        .footer a:hover { text-decoration: underline;}
+
+    </style>
+</head>
+<body>
+
+    <header class="page-header-alt">
+        <h1>Get In Touch</h1>
+    </header>
+
+    <div class="contact-container">
+        <section class="contact-details">
+            <h2>Our Contact Information</h2>
+            <div class="contact-info">
+                <p>Have questions or feedback? We'd love to hear from you!</p>
+                <p><strong>Email:</strong> <a href="mailto:contact@foodwasteapp.com">contact@foodwasteapp.com</a> (Placeholder)</p>
+                <p><strong>Phone:</strong> +1 (234) 567-8900 (Placeholder)</p>
+                <p><strong>Address:</strong> 123 Green Way, FoodShare City, FS 12345 (Placeholder)</p>
+            </div>
+
+            <div class="social-media-links">
+                <!-- Replace # with actual links and use icons in a real app -->
+                <a href="#" title="Facebook">FB</a>
+                <a href="#" title="Twitter">TW</a>
+                <a href="#" title="Instagram">IG</a>
+            </div>
+        </section>
+
+        <section class="contact-form-section">
+            <h2>Send Us a Message</h2>
+            <form action="#" method="POST"> <!-- Action would point to a backend script -->
+                <div class="form-group">
+                    <label for="name">Your Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject:</label>
+                    <input type="text" id="subject" name="subject">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+        </section>
+
+        <section class="location-map">
+            <h2>Find Us (Conceptual)</h2>
+            <div class="map-placeholder">
+                <span>Map Placeholder - Our Office Location (Conceptual)</span>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2023 Food Waste App Name. All rights reserved. | <a href="index.html">Home</a></p>
+    </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Item Details - Food Waste App</title>
+    <link rel="stylesheet" href="style.css"> <!-- Your main stylesheet -->
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .item-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .item-header h1 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 2em;
+        }
+        .item-header .meta-info {
+            font-size: 0.9em;
+            color: #777;
+        }
+        .item-image-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .item-image-section img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .item-description, .pickup-details, .donor-info {
+            margin-bottom: 25px;
+        }
+        .item-description h3, .pickup-details h3, .donor-info h3 {
+            color: #4CAF50; /* Theme color */
+            margin-top: 0;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 5px;
+        }
+        .item-description p, .pickup-details p, .donor-info p {
+            line-height: 1.6;
+            color: #555;
+            margin-top: 0;
+        }
+        .action-buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .action-buttons .button { /* Re-use .button style from style.css */
+            padding: 12px 25px;
+            margin: 0 10px;
+            font-size: 1em;
+        }
+        .back-link-header { /* For a back link at the very top */
+            display: block;
+            margin-bottom: 20px;
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link-header:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="dashboard.html" class="back-link-header">&laquo; Back to Dashboard (or Previous Page)</a>
+
+        <div class="item-header">
+            <!-- Placeholder Content - In a real app, this would be dynamic -->
+            <h1>Fresh Vegetable Medley</h1>
+            <p class="meta-info">Listed by: Community Garden Helpers | Posted: 2 hours ago</p>
+        </div>
+
+        <div class="item-image-section">
+            <!-- Placeholder Image - Replace with a relevant image or make dynamic -->
+            <img src="https://via.placeholder.com/600x400.png?text=Sample+Food+Item" alt="Food Item Image">
+            <!-- Or use one of your actual images: <img src="images/soup.jpg" alt="Homemade Soup"> -->
+        </div>
+
+        <div class="item-description">
+            <h3>Description</h3>
+            <p>
+                A wonderful assortment of freshly picked vegetables from our community garden, including carrots,
+                zucchini, bell peppers, and cherry tomatoes. Perfect for salads, stir-fries, or roasting.
+                Approximately 2kg available.
+            </p>
+            <p><strong>Quantity:</strong> Approx. 2kg basket</p>
+            <p><strong>Best Before:</strong> Recommended use within 3 days for optimal freshness.</p>
+        </div>
+
+        <div class="pickup-details">
+            <h3>Pickup Information</h3>
+            <p><strong>Location:</strong> Community Garden Shed, 123 Green St. (Look for the red shed)</p>
+            <p><strong>Preferred Pickup Times:</strong> Weekdays 4 PM - 6 PM, or by arrangement.</p>
+            <p><strong>Special Instructions:</strong> Please bring your own bag or container. Contact us to confirm pickup.</p>
+        </div>
+
+        <div class="donor-info">
+            <h3>About the Donor</h3>
+            <p>
+                Community Garden Helpers is a local volunteer group dedicated to growing fresh produce
+                for the neighborhood and reducing food insecurity. We share our surplus to ensure nothing goes to waste!
+            </p>
+            <p>Contact: <a href="mailto:garden@example.com">garden@example.com</a> (for mockup purposes)</p>
+        </div>
+
+        <div class="action-buttons">
+            <!-- For mockup, these buttons might not do anything or link to a generic "request_sent.html" page -->
+            <a href="#" class="button">Request This Item</a>
+            <a href="#" class="button button-secondary">Message Donor (Placeholder)</a>
+        </div>
+    </div>
+</body>
+</html>
+
+

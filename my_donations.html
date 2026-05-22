@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Donations - Food Waste App</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px 20px 20px; /* Adjust padding if header is separate */
+        }
+        .page-header {
+            background-color: #4CAF50; /* Theme color */
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0; /* Rounded top corners */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom:0; /* Remove bottom margin if content-section is directly below */
+        }
+        .page-header h2 {
+            margin: 0;
+            font-size: 1.6em;
+        }
+        .page-header a.back-to-dash {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 12px;
+            border: 1px solid white;
+            border-radius: 4px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .page-header a.back-to-dash:hover {
+            background-color: white;
+            color: #4CAF50;
+        }
+
+        .content-section {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 0 0 8px 8px; /* Rounded bottom if header is used */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            /* If no .page-header, then all corners rounded: border-radius: 8px; */
+        }
+        .content-section h3 { /* Not used in current layout, but good to have */
+            color: #333;
+            margin-top: 0;
+        }
+        .no-items {
+            text-align: center;
+            color: #777;
+            padding: 30px;
+            font-style: italic;
+            background-color: #f9f9f9;
+            border: 1px dashed #ddd;
+            border-radius: 4px;
+        }
+
+        .donation-list table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .donation-list th, .donation-list td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: middle;
+            font-size: 0.95em;
+        }
+        .donation-list th {
+            background-color: #f2f2f2;
+            color: #333;
+            font-weight: bold;
+        }
+        .donation-list .status-pending { color: #e67e22; font-weight: bold; }
+        .donation-list .status-collected { color: green; font-weight: bold; }
+        .donation-list .status-requested { color: #3498db; font-weight: bold; } /* If someone requested it */
+        .donation-list .status-expired { color: #777; font-style: italic; }
+
+
+        .action-links a {
+            color: #007bff;
+            text-decoration: none;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+        .action-links a:hover {
+            text-decoration: underline;
+        }
+        .action-links a.delete { color: #dc3545; }
+        .action-links a.edit { color: #ffc107; } /* Yellow for edit */
+
+
+        .add-new-button-container {
+            text-align: right; /* Aligns button to the right */
+            margin-bottom: 20px;
+        }
+        .action-button { /* Re-using from style.css, ensure it's loaded */
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .action-button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <h2>My Listed Donations</h2>
+            <a href="dashboard.html" class="back-to-dash">Back to Dashboard</a>
+        </div>
+        <div class="content-section">
+            <div class="add-new-button-container">
+                <a href="create_donation.html" class="action-button">List New Food Item</a>
+            </div>
+
+            <div class="donation-list">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Date Listed</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Example Row 1: Pending -->
+                        <tr>
+                            <td>Bread & Pastries</td>
+                            <td>Oct 28, 2023</td>
+                            <td class="status-pending">Pending Pickup</td>
+                            <td class="action-links">
+                                <a href="item_details.html">View</a> |
+                                <a href="#" class="edit">Edit</a> |
+                                <a href="#" class="delete">Remove</a>
+                            </td>
+                        </tr>
+                        <!-- Example Row 2: Collected -->
+                        <tr>
+                            <td>Canned Goods Selection</td>
+                            <td>Oct 25, 2023</td>
+                            <td class="status-collected">Collected by Local Food Bank</td>
+                            <td class="action-links">
+                                <a href="item_details.html">View</a>
+                            </td>
+                        </tr>
+                        <!-- Example Row 3: Requested (someone has shown interest) -->
+                        <tr>
+                            <td>Fresh Vegetables</td>
+                            <td>Oct 22, 2023</td>
+                            <td class="status-requested">Requested by John D.</td>
+                            <td class="action-links">
+                                <a href="item_details.html">View</a> |
+                                <a href="#">Manage Request</a> <!-- Link to a page/modal to approve/deny -->
+                            </td>
+                        </tr>
+                         <!-- Example Row 4: Expired or Removed (Illustrative) -->
+                        <tr>
+                            <td>Leftover Birthday Cake</td>
+                            <td>Oct 20, 2023</td>
+                            <td class="status-expired">Expired / Removed</td>
+                            <td class="action-links">
+                                <a href="item_details.html">View</a>
+                            </td>
+                        </tr>
+                        <!-- Add more example rows if needed -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Uncomment this block if you want to show a message when the list is empty -->
+            <!--
+            <div class="no-items" style="margin-top: 20px;">
+                <p>You haven't listed any donations yet.</p>
+                <a href="create_donation.html" class="action-button" style="margin-top:10px;">List Your First Item!</a>
+            </div>
+            -->
+        </div>
+    </div>
+</body>
+</html>
+
+

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Requested Items - Food Waste App</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Using very similar styles to my_donations.html for consistency */
+        .page-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px 20px 20px;
+        }
+        .page-header {
+            background-color: #5c6bc0; /* Different color for 'requests' section (e.g., Indigo) */
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0;
+        }
+        .page-header h2 {
+            margin: 0;
+            font-size: 1.6em;
+        }
+        .page-header a.back-to-dash {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 12px;
+            border: 1px solid white;
+            border-radius: 4px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .page-header a.back-to-dash:hover {
+            background-color: white;
+            color: #5c6bc0;
+        }
+
+        .content-section {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .no-items {
+            text-align: center;
+            color: #777;
+            padding: 30px;
+            font-style: italic;
+            background-color: #f9f9f9;
+            border: 1px dashed #ddd;
+            border-radius: 4px;
+        }
+
+        .request-list table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .request-list th, .request-list td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: middle;
+            font-size: 0.95em;
+        }
+        .request-list th {
+            background-color: #f2f2f2;
+            color: #333;
+            font-weight: bold;
+        }
+        .request-list .status-pending-approval { color: #e67e22; font-weight: bold; } /* Orange */
+        .request-list .status-approved { color: green; font-weight: bold; }
+        .request-list .status-declined { color: #dc3545; font-weight: bold; } /* Red */
+        .request-list .status-collected-by-you { color: #004d40; font-weight: bold; } /* Darker Green for self collected */
+        .request-list .status-cancelled { color: #777; font-style: italic; }
+
+
+        .action-links a {
+            color: #007bff; /* Blue */
+            text-decoration: none;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+        .action-links a:hover {
+            text-decoration: underline;
+        }
+         .action-links a.cancel { color: #dc3545; } /* Red for cancel */
+         .action-links a.message { color: #17a2b8; } /* Teal for message */
+
+
+        .find-items-button-container {
+            text-align: right; /* Aligns button to the right */
+            margin-bottom: 20px;
+        }
+        .action-button { /* Re-using from style.css, but ensure it's available */
+            display: inline-block;
+            background-color: #5c6bc0; /* Matching header color for this page */
+            color: white !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .action-button:hover {
+            background-color: #3949ab; /* Darker version of header color */
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <h2>My Requested Items</h2>
+            <a href="dashboard.html" class="back-to-dash">Back to Dashboard</a>
+        </div>
+        <div class="content-section">
+            <div class="find-items-button-container">
+                <!-- This button could link to a page that lists all available items -->
+                <a href="#" class="action-button">Find More Food Items</a>
+            </div>
+
+            <div class="request-list">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Donor</th>
+                            <th>Date Requested</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Example Row 1: Approved -->
+                        <tr>
+                            <td>Homemade Soup (3L)</td>
+                            <td>Jane S.</td>
+                            <td>Oct 29, 2023</td>
+                            <td class="status-approved">Approved - Pickup Arranged</td>
+                            <td class="action-links">
+                                <a href="item_details.html">View Item</a> |
+                                <a href="#" class="message">Message Donor</a>
+                            </td>
+                        </tr>
+                        <!-- Example Row 2: Pending Approval -->
+                        <tr>
+                            <td>Bag of Apples</td>
+                            <td>Local Orchard</td>
+                            <td>Oct 27, 2023</td>
+                            <td class="status-pending-approval">Pending Approval</td>
+                            <td class="action-links">
+                                <a href="item_details.html">View Item</a> |
+                                <a href="#" class="cancel">Cancel Request</a>
+                            </td>
+                        </tr>
+                        <!-- Example Row 3: Declined -->
+                         <tr>
+                            <td>Leftover Pizza (2 slices)</td>
+                            <td>Mike P.</td>
+                            <td>Oct 26, 2023</td>
+                            <td class="status-declined">Declined by Donor</td>
+                            <td class="action-links">
+                                <a href="item_details.html">View Item</a>
+                            </td>
+                        </tr>
+                        <!-- Example Row 4: Collected by You -->
+                        <tr>
+                            <td>Box of Cereal</td>
+                            <td>Community Grocer</td>
+                            <td>Oct 24, 2023</td>
+                            <td class="status-collected-by-you">Collected</td>
+                            <td class="action-links">
+                                <a href="item_details.html">View Item</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Uncomment this block if you want to show a message when the list is empty -->
+            <!--
+            <div class="no-items" style="margin-top: 20px;">
+                <p>You haven't requested any items yet.</p>
+                <a href="#" class="action-button" style="margin-top:10px;">Browse Available Food</a>
+            </div>
+            -->
+        </div>
+    </div>
+</body>
+</html>
+
+
